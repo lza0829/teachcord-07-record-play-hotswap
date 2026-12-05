@@ -71,3 +71,45 @@ def 半截录点():
 @api.get("/api/教索核")
 def 教索核():
     return _run(教索栈.教索核)
+
+
+# ---- 录放热切：读热切证 / 半写 / 回滚 / 分窗复测 / 邻臂 / 导出流水 ----
+
+@api.post("/api/开录")
+def 开录():
+    return _run(教索栈.开录)
+
+
+@api.post("/api/关录")
+def 关录():
+    return _run(教索栈.关录)
+
+
+@api.get("/api/热切证")
+def 热切证():
+    return _run(教索栈.读热切证)
+
+
+@api.post("/api/半写热切")
+def 半写热切():
+    return _run(教索栈.半写热切)
+
+
+@api.post("/api/回滚热切")
+def 回滚热切():
+    return _run(教索栈.回滚热切)
+
+
+@api.post("/api/分窗复测")
+def 分窗复测():
+    return _run(教索栈.分窗复测)
+
+
+@api.get("/api/邻臂对照")
+def 邻臂对照():
+    return _run(教索栈.邻臂对照)
+
+
+@api.get("/api/热切流水")
+def 热切流水():
+    return _run(教索栈.导出热切流水)

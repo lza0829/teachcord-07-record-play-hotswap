@@ -21,9 +21,13 @@ from app.modules import 教索栈
     "急停封印写": "空桩待实装",
     "围栏迁区": "空桩待实装",
     "悬空点收口": "空桩待实装",
-    "录放热切": "空桩待实装",
     "传感掩码继承": "空桩待实装",
     "同票核证": "空桩待实装"
+}
+
+# 已实装模块：不再列空桩，标为「实」以防被当空桩。
+实装说明 = {
+    "录放热切": "rec_play_gate 同窗失败闭",
 }
 
 
@@ -35,6 +39,11 @@ def 初始化库() -> None:
             c.execute(
                 "INSERT OR IGNORE INTO 空桩(名,说明,态) VALUES(?,?,?)",
                 (名, 说明, "空"),
+            )
+        for 名, 说明 in 实装说明.items():
+            c.execute(
+                "INSERT OR REPLACE INTO 空桩(名,说明,态) VALUES(?,?,?)",
+                (名, 说明, "实"),
             )
         if c.execute("SELECT COUNT(*) FROM 急停栓").fetchone()[0] == 0:
             教索栈.清场归零(c)

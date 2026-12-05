@@ -122,3 +122,20 @@ th { color: var(--muted); font-weight: 600; }
 @media (max-width: 800px) {
   .hero { grid-template-columns: 1fr; }
 }
+
+h3 {
+  margin: 20px 0 10px;
+  font-family: Sora, sans-serif;
+  font-size: 16px;
+  color: var(--ink);
+}
+.热切窗 {
+  margin: 6px 0 16px;
+  padding: 12px 14px;
+  border: 1px solid rgba(47, 93, 140, 0.25);
+  border-radius: 12px;
+  background: #eef2f5;
+}
+.热切窗 p { margin: 0 0 10px; font-weight: 700; }
+td.bad { color: var(--estop); font-weight: 700; }
+td.ok { color: var(--ok); font-weight: 700; }
